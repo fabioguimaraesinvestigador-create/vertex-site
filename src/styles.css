@@ -7,6 +7,7 @@
  */
 @import "tailwindcss" source(none);
 @source "../src";
+@source "../scripts";
 
 
 @custom-variant dark (&:is(.dark *));
@@ -163,4 +164,17 @@
     font-family: var(--font-sans);
   }
   html { scroll-behavior: smooth; }
+}
+
+/* Conteúdo de texto das páginas de serviço e do blog */
+@layer components {
+  .prosa h2 { font-family: var(--font-display); font-size: 1.875rem; line-height: 1.2; font-weight: 600; margin-top: 2.5rem; color: var(--color-foreground); }
+  .prosa h3 { font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; color: var(--color-foreground); }
+  .prosa p { margin-top: 1rem; line-height: 1.75; color: var(--color-muted-foreground); }
+  .prosa ul { margin-top: 1rem; padding-left: 1.25rem; list-style: disc; color: var(--color-muted-foreground); }
+  .prosa li { margin-top: 0.5rem; line-height: 1.7; }
+  .prosa li::marker { color: var(--color-gold); }
+  .prosa a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
 }

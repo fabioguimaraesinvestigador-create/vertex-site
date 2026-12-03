@@ -3,6 +3,9 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    // Páginas inexistentes mostram o 404.html com status HTTP 404
+    "not_found_handling": "404-page",
+    // /servicos/investigacao-conjugal -> /servicos/investigacao-conjugal/
+    "html_handling": "auto-trailing-slash"
   }
 }

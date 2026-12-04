@@ -74,6 +74,8 @@ document.querySelectorAll<HTMLFormElement>("form[data-contato]").forEach((form) 
     botao.textContent = textoBotao;
     if (enviado) {
       evento("generate_lead", { method: "formulario", form_tipo: d.tipo });
+      // Google Ads: conversão "Formulário enviado"
+      evento("conversion", { send_to: "AW-18614119999/OYTuCIXJr8UdEL_c86tF" });
       ok.hidden = false;
       form.reset();
     } else {

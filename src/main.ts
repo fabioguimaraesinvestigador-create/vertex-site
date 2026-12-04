@@ -9,7 +9,11 @@ function evento(nome: string, params: Record<string, unknown> = {}) {
 
 document.addEventListener("click", (e) => {
   const link = (e.target as Element | null)?.closest?.('a[href*="wa.me/"]');
-  if (link) evento("contact", { method: "whatsapp", page_path: location.pathname });
+  if (link) {
+    evento("contact", { method: "whatsapp", page_path: location.pathname });
+    // Google Ads: conversão "Contato pelo WhatsApp"
+    evento("conversion", { send_to: "AW-18614119999/RksMCLars8UdEL_c86tF" });
+  }
 });
 
 type Dados = { nome: string; tel: string; email: string; tipo: string; resumo: string };

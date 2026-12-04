@@ -1,6 +1,17 @@
 // Formulário de contato: envia pelo Web3Forms para o e-mail cadastrado e,
 // se falhar, oferece o envio pelo WhatsApp (mesmo comportamento do site original).
 
+// Medição de conversões (Google Ads): cliques no WhatsApp e formulário enviado.
+function evento(nome: string, params: Record<string, unknown> = {}) {
+  const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+  if (typeof w.gtag === "function") w.gtag("event", nome, params);
+}
+
+document.addEventListener("click", (e) => {
+  const link = (e.target as Element | null)?.closest?.('a[href*="wa.me/"]');
+  if (link) evento("contact", { method: "whatsapp", page_path: location.pathname });
+});
+
 type Dados = { nome: string; tel: string; email: string; tipo: string; resumo: string };
 
 function mensagemWhatsApp(d: Dados) {
@@ -58,6 +69,7 @@ document.querySelectorAll<HTMLFormElement>("form[data-contato]").forEach((form) 
     botao.disabled = false;
     botao.textContent = textoBotao;
     if (enviado) {
+      evento("generate_lead", { method: "formulario", form_tipo: d.tipo });
       ok.hidden = false;
       form.reset();
     } else {

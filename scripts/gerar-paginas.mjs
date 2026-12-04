@@ -225,6 +225,13 @@ function pagina({ caminho, title, description, ogType = "website", robots = "ind
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
+  <!-- Google tag (Google Ads) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCDCBV74"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>

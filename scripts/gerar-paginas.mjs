@@ -225,12 +225,14 @@ function pagina({ caminho, title, description, ogType = "website", robots = "ind
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
-  <!-- Google tag (Google Ads) -->
+  <!-- Google tag (Google Ads AW-18614119999 + contêiner GTM-TCDCBV74) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18614119999"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCDCBV74"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'AW-18614119999');
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
